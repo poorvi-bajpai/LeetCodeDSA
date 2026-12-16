@@ -16,7 +16,7 @@ def subarray_sum(nums, k):
     return count
 
 
-# Call it directly like a normal Python function:
+
 print(subarray_sum([1, 1, 1], 2))   # Output: 2
 print(subarray_sum([1, 2, 3], 3))   # Output: 2
 print(subarray_sum([1, -1, 0], 0))  # Output: 3
