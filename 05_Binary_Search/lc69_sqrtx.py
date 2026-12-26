@@ -8,45 +8,44 @@ Problem:
 
 Approach (Binary Search on Answer):
     Treat the range `[0, x]` as a sorted search space of possible answers.
-    Calculate `mid` using `left + (right - left) // 2` to avoid integer
-    overflow in fixed-width integer languages.
-    - If `mid * mid == x`: exact square root found, return `mid`.
-    - If `mid * mid > x`: `mid` is too large, discard the right half (`right = mid - 1`).
-    - If `mid * mid < x`: `mid` is a valid floor candidate; save `ans = mid`
-      and discard the left half (`left = mid + 1`) to search for a larger one.
-    If no exact square root exists, return `ans` after the loop ends.
+    Calculate `mid` using `left + (right - left) // 2` to avoid overflow.
+    If `mid * mid > x`, discard the right half (`right = mid - 1`).
+    If `mid * mid < x`, save `ans = mid` as a valid floor candidate and
+    discard the left half (`left = mid + 1`). If equal, return `mid`.
 
-Time Complexity:  O(log x) - search space `[0, x]` is halved each iteration.
+Time Complexity:  O(log x) - search space is halved each iteration.
 Space Complexity: O(1) - only pointer and answer variables used.
 """
 
 
-def mySqrt(x: int) -> int:
+def my_sqrt(x):
     if x == 0:
         return 0
-    else:
-        left = 0
-        right = x
-        ans = 0
 
-        while left <= right:
-            mid = left + (right - left) // 2
+    left = 0
+    right = x
+    ans = 0
 
-            if mid * mid > x:
-                right = mid - 1
-            elif mid * mid < x:
-                ans = mid
-                left = mid + 1
-            else:
-                return mid
+    while left <= right:
+        # Use left + (right - left) // 2 to avoid integer overflow
+        mid = left + (right - left) // 2
 
-        return ans
+        if mid * mid > x:
+            right = mid - 1
+        elif mid * mid < x:
+            # Save current valid floor candidate before searching higher
+            ans = mid
+            left = mid + 1
+        else:
+            return mid
+
+    return ans
 
 
 # Test cases
-print(mySqrt(0))   # 0
-print(mySqrt(1))   # 1
-print(mySqrt(4))   # 2
-print(mySqrt(8))   # 2
-print(mySqrt(10))  # 3
-print(mySqrt(16))  # 4
+print(my_sqrt(0))   # Expected: 0
+print(my_sqrt(1))   # Expected: 1
+print(my_sqrt(4))   # Expected: 2
+print(my_sqrt(8))   # Expected: 2
+print(my_sqrt(10))  # Expected: 3
+print(my_sqrt(16))  # Expected: 4
